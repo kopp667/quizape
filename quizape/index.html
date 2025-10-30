@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Interactif</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>🎓 Quiz Culture Générale</h1>
+      <div class="header-actions">
+        <button id="theme-toggle" aria-label="Basculer le thème">🌙</button>
+      </div>
+    </header>
+
+    <div class="home-box" id="home-container">
+      <p>Testez vos connaissances. Choisissez vos options et démarrez.</p>
+      <div class="options">
+        <label>
+          <input type="checkbox" id="opt-shuffle-questions" checked />
+          Mélanger les questions
+        </label>
+        <label>
+          <input type="checkbox" id="opt-shuffle-answers" checked />
+          Mélanger les réponses
+        </label>
+        <label class="file-row">
+          <span>Importer questions (JSON):</span>
+          <input type="file" id="opt-file" accept="application/json,.json" />
+        </label>
+        <label class="timer-row">
+          <span>Timer (sec/question):</span>
+          <input type="number" id="opt-timer" min="0" step="5" value="0" />
+        </label>
+      </div>
+      <button id="start-btn">Commencer</button>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span id="counter">Question 1 / 3</span>
+        <span id="best-score" title="Meilleur score enregistré"
+          >Meilleur: 0</span
+        >
+      </div>
+      <div class="progress-bar" aria-hidden="true">
+        <div id="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="timer-bar hidden" id="timer-bar" aria-hidden="true">
+        <div id="timer-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="quiz-box" id="quiz-container">
+      <div class="question" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <button id="next-btn" class="hidden">Suivant</button>
+    </div>
+
+    <div class="results-box hidden" id="results-container">
+      <h2>✅ Résultats du Quiz</h2>
+      <p id="final-score"></p>
+      <p id="badge" class="badge"></p>
+      <ul id="answer-review"></ul>
+      <div class="results-actions">
+        <button id="review-btn">Revoir les erreurs</button>
+        <button id="share-btn">Partager le score</button>
+        <button id="replay-btn">Rejouer tout</button>
+        <button id="restart-btn">Refaire le quiz</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
